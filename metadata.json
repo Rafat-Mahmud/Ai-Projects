@@ -1,0 +1,6 @@
+{
+  "name": "Tower Defense Survival",
+  "description": "A survival strategic tower defense game with multiple tower types, upgrading, waves of enemies, high score tracking, and clean Material 3 design.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

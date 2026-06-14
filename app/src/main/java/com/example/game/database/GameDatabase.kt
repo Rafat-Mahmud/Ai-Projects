@@ -1,0 +1,28 @@
+package com.example.game.database
+
+import android.content.Context
+import androidx.room.Database
+import androidx.room.Room
+import androidx.room.RoomDatabase
+
+@Database(entities = [HighScore::class], version = 1, exportSchema = false)
+abstract class GameDatabase : RoomDatabase() {
+    abstract fun highScoreDao(): HighScoreDao
+
+    companion object {
+        @Volatile
+        private var INSTANCE: GameDatabase? = null
+
+        fun getDatabase(context: Context): GameDatabase {
+            return INSTANCE ?: synchronized(this) {
+                val instance = Room.databaseBuilder(
+                    context.applicationContext,
+                    GameDatabase::class.java,
+                    "tower_defense_survival_db"
+                ).fallbackToDestructiveMigration().build()
+                INSTANCE = instance
+                instance
+            }
+        }
+    }
+}
